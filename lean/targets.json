@@ -24,6 +24,30 @@
           "value": "唯一性确定了标量势在严格递增室中的唯一最小点，并回答了作者讨论标准冻结技巧时指出的第一项前提。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 2 has coincident predecessor and successor maps and keeps every cyclic summand. The comparison is inside the open chamber.",
+        "correspondence": {
+          "conclusion": "There exists an ordered site solution ξ and each ordered x satisfies U(ξ) ≤ U(x), with equality only for x = ξ.",
+          "correspondence": "Section 2 determines a unique ordered site configuration and §3 identifies its absolute minimum value 2N. Existence of that site as the unique global minimizer expresses the original uniqueness question.",
+          "definitions": "Eq. (6) is EncisoFreezing.Sites, Eq. (10) is StrictMono on real vectors and Eq. (31) is EncisoFreezing.U.",
+          "hypotheses": "The length is at least two. The coordinates of ξ and x lie in the strictly increasing chamber, with cyclic predecessor and successor.",
+          "reviewer": "site-review-7HFX7pfRtIvxxrPQR9FhcnwAPsxQrVqscz7enp8UZtA",
+          "scope": "The claim covers every cyclic length N ≥ 2 and the entire chamber. The spectral footnote on N = 3,4 concerns the discussion of integer energy levels. The last-site divergence and spectral conjectures use different conclusions.",
+          "source_statement": "The first freezing-trick premise in arXiv:0704.3046v1 §3, p. 13 asks whether ξ is the unique minimum of U on C. The journal edition repeats it on p. 462."
+        },
+        "dependencies": "Mathlib real arithmetic, finite sums and cyclic indexing. The fixed upstream reference addresses N ≥ 3 and the separately verified two-site lemma addresses N = 2.",
+        "domains": "Real N-vectors with strictly increasing coordinates, for natural N ≥ 2.",
+        "evidence": {
+          "audit_sha256": "83ebe18b18156495eb8ee57d732fe776c57b08ff3baaa7b3b7f6e78bc17b32d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fa95923462238a1445319df113147b69284c9c5582e265631d1a5f4f7d360cf"
+        },
+        "nonvacuity": "Increasing real indices exhibit a point of C at each length. The target requires an ordered site witness.",
+        "preparer": "site-publication-5010e7c78ab1c428abd7da62388dae1f9185b765",
+        "reviewer": "site-review-7HFX7pfRtIvxxrPQR9FhcnwAPsxQrVqscz7enp8UZtA",
+        "source_sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b",
+        "target_digest": "93a791e8564ee6360cec295bfff4915853bb5196be75e38562266f6546a09995"
+      },
       "source": {
         "authors": [
           "Alberto Enciso",
@@ -37,7 +61,7 @@
         "revision": "5010e7c78ab1c428abd7da62388dae1f9185b765",
         "sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93a791e8564ee6360cec295bfff4915853bb5196be75e38562266f6546a09995"
     }
   }
