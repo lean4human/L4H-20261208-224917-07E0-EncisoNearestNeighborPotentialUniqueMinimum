@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224917-07E0-EncisoNearestNeighborPotentialUniqueMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $N\\ge 2$, is the site configuration $\\xi$ the unique global minimizer of $U$ in the increasing chamber $C$? Equivalently, does there exist a solution $\\xi$ in $C$ of equation (6) such that every $x\\in C$ satisfies $U(\\xi)\\le U(x)$, with $U(x)=U(\\xi)$ implying $x=\\xi$?",
+          "title": "Unique minimum of the nearest-neighbor spin-chain potential",
+          "value": "Uniqueness identifies the sole minimum of the scalar potential on the increasing chamber and settles the first premise singled out in the authors’ discussion of the standard freezing trick."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 2$，站点配置 $\\xi$ 是否为 $U$ 在严格递增室 $C$ 中的唯一全局最小点？等价地，是否存在式 (6) 在 $C$ 中的解 $\\xi$，使得任意 $x\\in C$ 都满足 $U(\\xi)\\le U(x)$，且 $U(x)=U(\\xi)$ 蕴含 $x=\\xi$？",
+          "title": "最近邻自旋链的标量势唯一最小点问题",
+          "value": "唯一性确定了标量势在严格递增室中的唯一最小点，并回答了作者讨论标准冻结技巧时指出的第一项前提。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alberto Enciso",
+          "Federico Finkel",
+          "Artemio González-López",
+          "Miguel A. Rodríguez"
+        ],
+        "locator": "arXiv:0704.3046v1 (23 April 2007), §3, printed and PDF p. 13, first limitation of the standard freezing trick in the paragraph after equations (31)–(32).",
+        "path": "README.md",
+        "prior_credit": "Enciso, Finkel, González-López and Rodríguez establish the site configuration in §2 and identify it as an absolute minimum of value 2N in §3. They ask about uniqueness there. The cited TrureTuring theorem proves the affirmative answer for N ≥ 3. For N = 2, the same cyclic formulas give the sites (−1, 1), and completing the square in their gap gives the unique minimum.",
+        "revision": "5010e7c78ab1c428abd7da62388dae1f9185b765",
+        "sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b"
+      },
+      "state": "preparing",
+      "target_digest": "93a791e8564ee6360cec295bfff4915853bb5196be75e38562266f6546a09995"
+    }
+  }
 }
