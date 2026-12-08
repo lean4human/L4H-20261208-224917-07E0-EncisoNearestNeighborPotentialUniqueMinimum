@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $N\\ge 2$, set $C=\\{x\\in\\mathbb R^N:x_1<\\cdots<x_N\\}$.",
+      "id": "length-and-chamber",
+      "lean_fragment": "∀ N : ℕ, 2 ≤ N → ∃ ξ : Fin N → ℝ, StrictMono ξ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use cyclic indices, so that $x_0=x_N$ and $x_{N+1}=x_1$, and use the same convention for $\\xi$. The chain sites satisfy equation (6).\n\n$$\n\\xi_i=\\frac{1}{\\xi_i-\\xi_{i-1}}+\\frac{1}{\\xi_i-\\xi_{i+1}},\n\\qquad 1\\le i\\le N.\n$$",
+      "id": "cyclic-site-equations",
+      "lean_fragment": "∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) + 1 / (ξ i - ξ (finRotate N i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scalar potential is defined by equation (31).\n\n$$\nU(x)=\\sum_{i=1}^N x_i^2+\\sum_{i=1}^N\\frac{2}{(x_i-x_{i+1})^2}\n+\\sum_{i=1}^N\\frac{2}{(x_i-x_{i-1})(x_i-x_{i+1})}.\n$$",
+      "id": "scalar-potential",
+      "lean_fragment": "noncomputable def EncisoFreezing.U {N : ℕ} (x : Fin N → ℝ) : ℝ :=\n  (∑ i, x i ^ 2) +\n    (∑ i, 2 / (x i - x (finRotate N i)) ^ 2) +\n    (∑ i, 2 / ((x i - x ((finRotate N).symm i)) * (x i - x (finRotate N i))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $N\\ge 2$, is the site configuration $\\xi$ the unique global minimizer of $U$ in the increasing chamber $C$? Equivalently, does there exist a solution $\\xi$ in $C$ of equation (6) such that every $x\\in C$ satisfies $U(\\xi)\\le U(x)$, with $U(x)=U(\\xi)$ implying $x=\\xi$?",
+      "id": "global-minimum-and-equality",
+      "lean_fragment": "∀ x : Fin N → ℝ, StrictMono x →\n      EncisoFreezing.U ξ ≤ EncisoFreezing.U x ∧\n      (EncisoFreezing.U x = EncisoFreezing.U ξ → x = ξ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5010e7c78ab1c428abd7da62388dae1f9185b765",
+  "reading": {
+    "en": {
+      "contribution": "The cyclic site configuration is the sole global minimizer of the specified scalar potential over the entire strictly increasing chamber.",
+      "credit": "Alberto Enciso, Federico Finkel, Artemio González-López and Miguel A. Rodríguez posed the uniqueness question in the 23 April 2007 preprint. They establish the ordered sites and identify the minimum value 2N. The cited TrureTuring theorem proves uniqueness for N ≥ 3, and a square completion gives the two-site case.",
+      "motivation": "Uniqueness of the scalar-potential minimum is the first premise identified in the paper’s discussion of the standard freezing trick.",
+      "statement": "For every integer $N\\ge 2$, is the site configuration $\\xi$ the unique global minimizer of $U$ in the increasing chamber $C$? Equivalently, does there exist a solution $\\xi$ in $C$ of equation (6) such that every $x\\in C$ satisfies $U(\\xi)\\le U(x)$, with $U(x)=U(\\xi)$ implying $x=\\xi$?",
+      "title": "Unique minimum of the nearest-neighbor spin-chain potential"
+    },
+    "zh": {
+      "contribution": "命题断言循环站点方程的解是指定标量势在整个严格递增室内的唯一全局最小点。",
+      "credit": "Alberto Enciso、Federico Finkel、Artemio González-López 和 Miguel A. Rodríguez 在 2007 年 4 月 23 日的预印本中提出唯一性问题，并确定了递增站点及最小值 2N。所引 TrureTuring 定理证明 N ≥ 3 的情形，两站点情形由配方得到。",
+      "motivation": "作者把标量势最小点的唯一性列为标准冻结技巧的第一项前提。",
+      "statement": "对每个整数 $N\\ge 2$，站点配置 $\\xi$ 是否为 $U$ 在严格递增室 $C$ 中的唯一全局最小点？等价地，是否存在式 (6) 在 $C$ 中的解 $\\xi$，使得任意 $x\\in C$ 都满足 $U(\\xi)\\le U(x)$，且 $U(x)=U(\\xi)$ 蕴含 $x=\\xi$？",
+      "title": "最近邻自旋链的标量势唯一最小点问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224917-07E0-EncisoNearestNeighborPotentialUniqueMinimum",
+  "review_scope": {
+    "boundary_cases": "N = 2 has coincident predecessor and successor maps and keeps every cyclic summand. The comparison is inside the open chamber.",
+    "correspondence": {
+      "conclusion": "There exists an ordered site solution ξ and each ordered x satisfies U(ξ) ≤ U(x), with equality only for x = ξ.",
+      "correspondence": "Section 2 determines a unique ordered site configuration and §3 identifies its absolute minimum value 2N. Existence of that site as the unique global minimizer expresses the original uniqueness question.",
+      "definitions": "Eq. (6) is EncisoFreezing.Sites, Eq. (10) is StrictMono on real vectors and Eq. (31) is EncisoFreezing.U.",
+      "hypotheses": "The length is at least two. The coordinates of ξ and x lie in the strictly increasing chamber, with cyclic predecessor and successor.",
+      "reviewer": "site-review-7HFX7pfRtIvxxrPQR9FhcnwAPsxQrVqscz7enp8UZtA",
+      "scope": "The claim covers every cyclic length N ≥ 2 and the entire chamber. The spectral footnote on N = 3,4 concerns the discussion of integer energy levels. The last-site divergence and spectral conjectures use different conclusions.",
+      "source_statement": "The first freezing-trick premise in arXiv:0704.3046v1 §3, p. 13 asks whether ξ is the unique minimum of U on C. The journal edition repeats it on p. 462."
+    },
+    "dependencies": "Mathlib real arithmetic, finite sums and cyclic indexing. The fixed upstream reference addresses N ≥ 3 and the separately verified two-site lemma addresses N = 2.",
+    "domains": "Real N-vectors with strictly increasing coordinates, for natural N ≥ 2.",
+    "nonvacuity": "Increasing real indices exhibit a point of C at each length. The target requires an ordered site witness.",
+    "preparer": "site-publication-5010e7c78ab1c428abd7da62388dae1f9185b765",
+    "reviewer": "site-review-7HFX7pfRtIvxxrPQR9FhcnwAPsxQrVqscz7enp8UZtA",
+    "source_sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b",
+    "target_digest": "93a791e8564ee6360cec295bfff4915853bb5196be75e38562266f6546a09995"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alberto Enciso",
+      "Federico Finkel",
+      "Artemio González-López",
+      "Miguel A. Rodríguez"
+    ],
+    "locator": "arXiv:0704.3046v1 (23 April 2007), §3, printed and PDF p. 13, first limitation of the standard freezing trick in the paragraph after equations (31)–(32).",
+    "path": "README.md",
+    "prior_credit": "Enciso, Finkel, González-López and Rodríguez establish the site configuration in §2 and identify it as an absolute minimum of value 2N in §3. They ask about uniqueness there. The cited TrureTuring theorem proves the affirmative answer for N ≥ 3. For N = 2, the same cyclic formulas give the sites (−1, 1), and completing the square in their gap gives the unique minimum.",
+    "revision": "5010e7c78ab1c428abd7da62388dae1f9185b765",
+    "sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b"
+  },
+  "source_digest": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b",
+  "sources": {
+    "README.md": {
+      "sha256": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Logic.Equiv.Fin.Rotate\n\nopen scoped BigOperators\n\n/-- Equation (6), with cyclic predecessor and successor on the zero-based index type. -/\ndef EncisoFreezing.Sites {N : ℕ} (ξ : Fin N → ℝ) : Prop :=\n  ∀ i, ξ i = 1 / (ξ i - ξ ((finRotate N).symm i)) + 1 / (ξ i - ξ (finRotate N i))\n\n/-- The scalar potential of equation (31), including the edge from the last site to the first. -/\nnoncomputable def EncisoFreezing.U {N : ℕ} (x : Fin N → ℝ) : ℝ :=\n  (∑ i, x i ^ 2) +\n    (∑ i, 2 / (x i - x (finRotate N i)) ^ 2) +\n    (∑ i, 2 / ((x i - x ((finRotate N).symm i)) * (x i - x (finRotate N i))))\n\n/-- The site configuration is the unique global minimizer in the increasing chamber. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 2 ≤ N → ∃ ξ : Fin N → ℝ, StrictMono ξ ∧ EncisoFreezing.Sites ξ ∧\n    ∀ x : Fin N → ℝ, StrictMono x →\n      EncisoFreezing.U ξ ≤ EncisoFreezing.U x ∧\n      (EncisoFreezing.U x = EncisoFreezing.U ξ → x = ξ)\n",
+    "state": "preparing",
+    "target_digest": "93a791e8564ee6360cec295bfff4915853bb5196be75e38562266f6546a09995"
+  },
+  "target_id": "proposition"
+}

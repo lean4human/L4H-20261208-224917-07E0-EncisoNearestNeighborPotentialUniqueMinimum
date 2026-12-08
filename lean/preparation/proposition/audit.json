@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The example in Eq. (27) explicitly includes N = 2.",
+      "clause": "length-and-chamber",
+      "conclusion": "The site witness lies in the chamber.",
+      "definitions": "StrictMono on Fin N → ℝ is the increasing chamber (10).",
+      "dependencies": "Uses the natural order on Fin N and the real numbers.",
+      "hypotheses": "The length is at least two and site coordinates are strictly increasing.",
+      "nonvacuity": "The vector of consecutive real indices belongs to C for each admissible length.",
+      "quantifiers": "Every integer length N ≥ 2 has a real site vector.",
+      "scope_and_credit": "The chamber is Eq. (10) and the ordered site configuration is established in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both summands are retained when the neighbors coincide at N = 2.",
+      "clause": "cyclic-site-equations",
+      "conclusion": "The minimizing witness satisfies Eq. (6).",
+      "definitions": "finRotate and its inverse represent cyclic successor and predecessor.",
+      "dependencies": "Uses Mathlib cyclic indexing and real reciprocals.",
+      "hypotheses": "Strict increase and N ≥ 2 ensure that the required gaps are nonzero.",
+      "nonvacuity": "Section 2 gives the ordered site witness, which is (−1, 1) in the two-site case.",
+      "quantifiers": "The equation holds at every index.",
+      "scope_and_credit": "The paper authors give the site equations in Eq. (6).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sums include the last-to-first edge and all terms when N = 2.",
+      "clause": "scalar-potential",
+      "conclusion": "The same scalar energy is evaluated at the witness and every comparison point.",
+      "definitions": "The squared norm, inverse-square cyclic sum and mixed oriented-gap sum match Eq. (31), including both factors of 2.",
+      "dependencies": "Real division agrees with the paper on the nonzero gap denominators.",
+      "hypotheses": "Strict increase and N ≥ 2 give nonzero adjacent differences.",
+      "nonvacuity": "Every chamber vector gives a well-defined potential.",
+      "quantifiers": "All three sums range over every site.",
+      "scope_and_credit": "The potential is Eq. (31) from §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is inside the open chamber for each N ≥ 2.",
+      "clause": "global-minimum-and-equality",
+      "conclusion": "The witness is the unique global minimizer on the entire chamber.",
+      "definitions": "Global minimality is the weak inequality and uniqueness is equality only at ξ.",
+      "dependencies": "Section 2 identifies the unique chamber site solution, making the existential formulation equivalent.",
+      "hypotheses": "The comparison point is ordered and the witness additionally satisfies Eq. (6).",
+      "nonvacuity": "Taking x = ξ attains the minimum.",
+      "quantifiers": "For every chamber point x and each fixed witness ξ, the comparison holds.",
+      "scope_and_credit": "The original authors give the value 2N and ask for uniqueness on p. 13. The cited TrureTuring theorem applies to N ≥ 3 and the adapter proves N = 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fa95923462238a1445319df113147b69284c9c5582e265631d1a5f4f7d360cf",
+  "repository": "lean4human/L4H-20261208-224917-07E0-EncisoNearestNeighborPotentialUniqueMinimum",
+  "reviewer_operation": "site-review-7HFX7pfRtIvxxrPQR9FhcnwAPsxQrVqscz7enp8UZtA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and bilingual publication preserve the assertion in §3 p. 13 and all of its mathematical conditions. The four anchors verify N ≥ 2, the ordered chamber, cyclic neighbors, the site equations, all three terms in U, existence of an ordered site witness, global minimality and equality only at that witness. Section 2 establishes the unique chamber site configuration. The v1 two-site polynomial confirms the lower endpoint and the journal version repeats the uniqueness question.",
+  "source_digest": "93d73a00ec911c5e8116016514e30b4d901193651738f844887c9b6e4a9fb91b",
+  "target_id": "proposition"
+}
